@@ -127,9 +127,7 @@ const logoutUser = asyncHandler(async (req, res) => {
   await User.findByIdAndUpdate(
     req.user._id,
     {
-      $set: {
-        refreshToken: undefined,
-      },
+      $unset: { refreshToken: 1 },
     },
     { new: true }
   );
@@ -165,7 +163,7 @@ const refreshAccessToken = asyncHandler(async (req, res) => {
       httpOnly: true,
       secure: true,
     };
-    const { accessToken, newrefreshToken } =
+    const { accessToken, refreshToken: newrefreshToken } =
       await generateAccessAndRefreshTokens(user._id);
     return res
       .status(200)
